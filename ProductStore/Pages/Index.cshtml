@@ -1,0 +1,26 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center mt-4">
+    <h1 class="display-5">Product Store</h1>
+    <p class="lead">A Razor Pages application that manages products with photos, built with the Repository pattern and ADO.NET.</p>
+    <a asp-page="/Products/Index" class="btn btn-primary btn-lg mt-2">Open Products</a>
+</div>
+
+<div class="row mt-5 text-center">
+    <div class="col-md-4">
+        <h4>Product Photos</h4>
+        <p>Every product has a photo, uploaded and stored safely with a unique file name.</p>
+    </div>
+    <div class="col-md-4">
+        <h4>Repository Pattern</h4>
+        <p>All database code is in one repository class, so the pages stay clean and simple.</p>
+    </div>
+    <div class="col-md-4">
+        <h4>Full Management</h4>
+        <p>Add, view, search, edit and delete products with price, quantity and status.</p>
+    </div>
+</div>
