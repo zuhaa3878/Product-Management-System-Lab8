@@ -1,0 +1,65 @@
+@page "{id:int}"
+@model ProductStore.Pages.Products.EditModel
+@{
+    ViewData["Title"] = "Edit Product";
+}
+
+<h2>Edit Product</h2>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form method="post" enctype="multipart/form-data">
+            <input type="hidden" asp-for="ProductToEdit.Id" />
+            <input type="hidden" asp-for="ProductToEdit.ImagePath" />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="mb-3">
+                <label asp-for="ProductToEdit.Title" class="form-label"></label>
+                <input asp-for="ProductToEdit.Title" class="form-control" />
+                <span asp-validation-for="ProductToEdit.Title" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="ProductToEdit.Brand" class="form-label"></label>
+                <input asp-for="ProductToEdit.Brand" class="form-control" />
+                <span asp-validation-for="ProductToEdit.Brand" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="ProductToEdit.Description" class="form-label"></label>
+                <textarea asp-for="ProductToEdit.Description" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="ProductToEdit.Description" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Current Photo</label><br />
+                <img src="@Model.ProductToEdit.ImagePath" alt="Product photo" style="width:120px;height:120px;object-fit:cover" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">New Photo (optional)</label>
+                <input type="file" name="NewPhoto" class="form-control" accept=".jpg,.jpeg,.png" />
+                <span asp-validation-for="NewPhoto" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="ProductToEdit.Price" class="form-label">Price (Rs.)</label>
+                <input asp-for="ProductToEdit.Price" class="form-control" />
+                <span asp-validation-for="ProductToEdit.Price" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="ProductToEdit.Quantity" class="form-label"></label>
+                <input asp-for="ProductToEdit.Quantity" class="form-control" />
+                <span asp-validation-for="ProductToEdit.Quantity" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="ProductToEdit.Status" class="form-label"></label>
+                <select asp-for="ProductToEdit.Status" class="form-select">
+                    <option>Active</option>
+                    <option>Inactive</option>
+                    <option>Out of Stock</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Update Product</button>
+            <a asp-page="Index" class="btn btn-secondary">Back to List</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

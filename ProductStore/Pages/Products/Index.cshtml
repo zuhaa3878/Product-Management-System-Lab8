@@ -1,0 +1,58 @@
+@page
+@model ProductStore.Pages.Products.IndexModel
+@{
+    ViewData["Title"] = "Products";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Products</h2>
+    <a asp-page="Create" class="btn btn-primary">+ Add New Product</a>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-5">
+        <input type="text" name="SearchTerm" value="@Model.SearchTerm" class="form-control" placeholder="Search by product title..." />
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-outline-dark w-100">Search</button>
+    </div>
+</form>
+
+@if (Model.ProductList.Count == 0)
+{
+    <div class="alert alert-info">No products found. Click "Add New Product" to insert the first record.</div>
+}
+else
+{
+    <table class="table table-bordered table-striped align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Photo</th>
+                <th>Title</th>
+                <th>Brand</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Status</th>
+                <th style="width:230px">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var product in Model.ProductList)
+            {
+                <tr>
+                    <td><img src="@product.ImagePath" alt="@product.Title" style="width:60px;height:60px;object-fit:cover" /></td>
+                    <td>@product.Title</td>
+                    <td>@product.Brand</td>
+                    <td>Rs. @product.Price</td>
+                    <td>@product.Quantity</td>
+                    <td>@product.Status</td>
+                    <td>
+                        <a asp-page="Details" asp-route-id="@product.Id" class="btn btn-sm btn-info">Details</a>
+                        <a asp-page="Edit" asp-route-id="@product.Id" class="btn btn-sm btn-warning">Edit</a>
+                        <a asp-page="Delete" asp-route-id="@product.Id" class="btn btn-sm btn-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
